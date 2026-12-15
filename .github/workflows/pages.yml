@@ -47,3 +47,26 @@ jobs:
     steps:
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: deployment
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Check Pages routes and public downloads
+        run: |
+          origin="https://$GITHUB_REPOSITORY_OWNER.github.io"
+          for url in "$origin/" "$origin/${GITHUB_REPOSITORY#*/}/" "http://docs.libark.cn/"; do
+            curl -sS --max-time 15 -o /dev/null -w "$url → %{http_code} %{redirect_url}\n" "$url"
+          done
+
+          check_page() {
+            curl -fsSL --proto '=https' --max-time 15 --retry 4 --retry-all-errors \
+              -w '%{http_code} %{url_effective}\n' -o "$RUNNER_TEMP/page" "https://docs.libark.cn$1"
+            grep -Fq "$2" "$RUNNER_TEMP/page"
+          }
+          check_page / 'Libark 文档中心'
+          check_page /hw1/quickstart.html '开始使用'
+          check_page /hw1/api/gripper.html '夹爪'
+          check_page /hw1/examples/ '示例程序'
+          check_page /hw1/examples/code/08_gripper.py 'arm.move_gripper('
