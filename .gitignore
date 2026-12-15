@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+*.whl
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
+.vitepress/dist-subpath/
+.vitepress/.temp/

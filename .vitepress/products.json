@@ -1,0 +1,13 @@
+[
+  {
+    "id": "hw1",
+    "name": "HW1",
+    "sdk": "Python SDK",
+    "version": "0.6.8",
+    "description": "轮式升降双臂机器人",
+    "guide": "/hw1/quickstart",
+    "api": "/hw1/api",
+    "examples": "/hw1/examples/",
+    "compatibility": "/hw1/version"
+  }
+]
